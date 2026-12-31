@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADOW AUDIO • GitHub Auto Loader</title>
+  <title>Kyawzin Audio • GitHub Auto Loader</title>
   <style>
     :root {
       --bg: #070b0a;
@@ -239,7 +239,6 @@
       line-height: 1.6;
     }
 
-    /* Sticky Bottom Player */
     .mini-player {
       position: fixed;
       left: 0;
@@ -338,7 +337,7 @@
       <div class="brand">
         <div class="brand-icon">🎧</div>
         <div>
-          <h1>SHADOW AUDIO</h1>
+          <h1>KYAWZIN AUDIO</h1>
           <p>GitHub Auto Folder Sync • Background Ready</p>
         </div>
       </div>
@@ -368,7 +367,6 @@
     </div>
   </div>
 
-  <!-- Sticky Bottom Player -->
   <div class="mini-player">
     <div class="player-inner">
       <div class="now-row">
@@ -403,34 +401,12 @@
   <audio id="audioEl" preload="metadata"></audio>
 
   <script>
-    // =========================================================================
-    // ⚙️ ကိုယ့် GitHub Repository အချက်အလက် ထည့်ရန် နေရာ
-    // Repo ထဲမှာ `audio/` ဖိုဒါဆောက်ပြီး .mp3 / .m4a / .ogg ဖိုင်တွေ တင်ထားပါ
-    // =========================================================================
     const GITHUB_CONFIG = {
-      owner: "YOUR_GITHUB_USERNAME",   // ဥပမာ: "kyawzinsoe537uuu-ux"
-      repo: "YOUR_REPO_NAME",          // ဥပမာ: "shadow-audio-player"
-      folder: "audio",                 // GitHub repo ထဲက audio folder
-      branch: "main"                   // "main" သို့မဟုတ် "master"
+      owner: "kyawzinsoe537uuu-ux",
+      repo: "Kyawzin-Audio",
+      folder: "audio",
+      branch: "main"
     };
-
-    // GitHub API fail ဖြစ်ရင်/မထည့်ရသေးရင် စမ်းကြည့်နိုင်မယ့် fallback tracks
-    const FALLBACK_TRACKS = [
-      {
-        id: "sample-horror",
-        title: "Sample Horror Audio (GitHub မချိတ်ရသေးမီ စမ်းရန်)",
-        artist: "SHADOW AUDIO",
-        category: "horror",
-        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-      },
-      {
-        id: "sample-music",
-        title: "Sample Music Track (GitHub မချိတ်ရသေးမီ စမ်းရန်)",
-        artist: "SHADOW AUDIO",
-        category: "music",
-        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
-      }
-    ];
 
     const CAT_LABELS = {
       horror: "သရဲဇာတ်လမ်း",
@@ -442,7 +418,7 @@
     let activeCategory = "all";
     let searchQuery = "";
     let currentTrackId = null;
-    let progressMap = JSON.parse(localStorage.getItem("shadow_audio_progress") || "{}");
+    let progressMap = JSON.parse(localStorage.getItem("kyawzin_audio_progress") || "{}");
     let sleepTimeout = null;
 
     const audio = document.getElementById("audioEl");
@@ -478,15 +454,6 @@
       const wrap = document.getElementById("trackList");
       document.getElementById("trackCount").textContent = "Syncing...";
 
-      if (
-        GITHUB_CONFIG.owner === "YOUR_GITHUB_USERNAME" ||
-        GITHUB_CONFIG.repo === "YOUR_REPO_NAME"
-      ) {
-        tracks = FALLBACK_TRACKS;
-        renderList();
-        return;
-      }
-
       try {
         const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.folder}?ref=${GITHUB_CONFIG.branch}`;
         const res = await fetch(apiUrl);
@@ -500,19 +467,16 @@
         tracks = audioFiles.map((file) => ({
           id: file.sha || file.name,
           title: cleanTitle(file.name),
-          artist: `${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}`,
+          artist: "Kyawzin Audio",
           category: detectCategory(file.name),
           url: file.download_url
         }));
 
         renderList();
       } catch (err) {
-        tracks = FALLBACK_TRACKS;
+        tracks = [];
         renderList();
-        wrap.insertAdjacentHTML(
-          "afterbegin",
-          `<div class="empty-msg" style="padding:10px 0;">GitHub folder (${GITHUB_CONFIG.folder}/) ကို ဖတ်မရသေးပါ။ Repo Public ဖြစ်မဖြစ် နဲ့ Config မှန်မမှန် စစ်ဆေးပါ။</div>`
-        );
+        wrap.innerHTML = `<div class="empty-msg"><code>audio/</code> ဖိုဒါ မရှိသေးပါ (သို့မဟုတ်) အသံဖိုင် မတင်ရသေးပါ။<br/>Repo ထဲမှာ <code>audio/</code> ဖိုဒါဆောက်ပြီး <code>.mp3</code> ဖိုင်တင်ပြီး <strong>↻ Sync</strong> နှိပ်ပါ။</div>`;
       }
     }
 
@@ -532,7 +496,7 @@
       if ("mediaSession" in navigator && track) {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: track.title,
-          artist: track.artist || "SHADOW AUDIO",
+          artist: track.artist || "Kyawzin Audio",
           album: CAT_LABELS[track.category] || "Audio Player"
         });
 
@@ -583,7 +547,7 @@
       document.getElementById("trackCount").textContent = `${list.length} ပုဒ်`;
 
       if (!list.length) {
-        wrap.innerHTML = `<div class="empty-msg">အသံဖိုင် မရှိသေးပါ။ GitHub Repo ထဲက <code>audio/</code> ဖိုဒါထဲ .mp3 ဖိုင်တင်ပြီး Sync နှိပ်ပါ။</div>`;
+        wrap.innerHTML = `<div class="empty-msg"><code>audio/</code> ဖိုဒါထဲ <code>.mp3</code> ဖိုင်တင်ပြီး <strong>↻ Sync</strong> နှိပ်ပါ။</div>`;
         return;
       }
 
@@ -607,7 +571,6 @@
         .join("");
     }
 
-    // Controls
     playPauseBtn.onclick = () => {
       if (!currentTrackId && tracks.length) {
         playTrackById(tracks[0].id, true);
@@ -635,7 +598,7 @@
       nowTime.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(audio.duration)}`;
       if (currentTrackId) {
         progressMap[currentTrackId] = Math.floor(audio.currentTime);
-        localStorage.setItem("shadow_audio_progress", JSON.stringify(progressMap));
+        localStorage.setItem("kyawzin_audio_progress", JSON.stringify(progressMap));
       }
     };
 
