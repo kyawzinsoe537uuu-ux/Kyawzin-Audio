@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kyawzin Audio • GitHub Auto Loader</title>
+  <title>Kyawzin Audio • Ready Player</title>
   <style>
     :root {
       --bg: #070b0a;
@@ -338,14 +338,14 @@
         <div class="brand-icon">🎧</div>
         <div>
           <h1>KYAWZIN AUDIO</h1>
-          <p>GitHub Auto Folder Sync • Background Ready</p>
+          <p>Background Listener • GitHub Auto Sync</p>
         </div>
       </div>
       <div class="pill-info" id="timerBadge">Sleep: Off</div>
     </div>
 
     <div class="search-box">
-      <input type="text" id="searchInput" placeholder="ခေါင်းစဉ် / ဖိုင်နာမည် ရှာဖွေရန်..." />
+      <input type="text" id="searchInput" placeholder="ခေါင်းစဉ် / Artist ရှာဖွေရန်..." />
     </div>
 
     <div class="filter-tabs" id="filterTabs">
@@ -357,7 +357,7 @@
 
     <div class="card">
       <div class="card-title">
-        <span>GitHub Audio စာရင်း</span>
+        <span>Audio စာရင်း</span>
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-size:12px;color:var(--muted);" id="trackCount">Loading...</span>
           <button class="refresh-btn" id="refreshBtn">↻ Sync</button>
@@ -408,13 +408,38 @@
       branch: "main"
     };
 
+    // ဖိုင်မတင်ရသေးခင် စမ်းဖွင့်လို့ရအောင် အသင့်ထည့်ထားသော Sample Audio များ
+    const SAMPLE_TRACKS = [
+      {
+        id: "sample-horror-1",
+        title: "ညဉ့်နက် ဇာတ်လမ်း — Sample 01",
+        artist: "Kyawzin Audio",
+        category: "horror",
+        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+      },
+      {
+        id: "sample-music-1",
+        title: "Night Chill Audio — Sample 02",
+        artist: "Kyawzin Audio",
+        category: "music",
+        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+      },
+      {
+        id: "sample-book-1",
+        title: "Audiobook Session — Sample 03",
+        artist: "Kyawzin Audio",
+        category: "audiobook",
+        url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+      }
+    ];
+
     const CAT_LABELS = {
       horror: "သရဲဇာတ်လမ်း",
       music: "သီချင်း",
       audiobook: "Audiobook"
     };
 
-    let tracks = [];
+    let tracks = [...SAMPLE_TRACKS];
     let activeCategory = "all";
     let searchQuery = "";
     let currentTrackId = null;
@@ -450,34 +475,29 @@
         .trim();
     }
 
-    async function loadFromGitHub() {
-      const wrap = document.getElementById("trackList");
+    async function loadAudioList() {
       document.getElementById("trackCount").textContent = "Syncing...";
+      let repoTracks = [];
 
       try {
         const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.folder}?ref=${GITHUB_CONFIG.branch}`;
         const res = await fetch(apiUrl);
-        if (!res.ok) throw new Error("GitHub fetch failed");
+        if (res.ok) {
+          const items = await res.json();
+          repoTracks = items
+            .filter((f) => f.type === "file" && /\.(mp3|m4a|ogg|wav)$/i.test(f.name))
+            .map((file) => ({
+              id: file.sha || file.name,
+              title: cleanTitle(file.name),
+              artist: "Kyawzin Audio • GitHub",
+              category: detectCategory(file.name),
+              url: file.download_url
+            }));
+        }
+      } catch (_) {}
 
-        const items = await res.json();
-        const audioFiles = items.filter(
-          (f) => f.type === "file" && /\.(mp3|m4a|ogg|wav)$/i.test(f.name)
-        );
-
-        tracks = audioFiles.map((file) => ({
-          id: file.sha || file.name,
-          title: cleanTitle(file.name),
-          artist: "Kyawzin Audio",
-          category: detectCategory(file.name),
-          url: file.download_url
-        }));
-
-        renderList();
-      } catch (err) {
-        tracks = [];
-        renderList();
-        wrap.innerHTML = `<div class="empty-msg"><code>audio/</code> ဖိုဒါ မရှိသေးပါ (သို့မဟုတ်) အသံဖိုင် မတင်ရသေးပါ။<br/>Repo ထဲမှာ <code>audio/</code> ဖိုဒါဆောက်ပြီး <code>.mp3</code> ဖိုင်တင်ပြီး <strong>↻ Sync</strong> နှိပ်ပါ။</div>`;
-      }
+      tracks = [...repoTracks, ...SAMPLE_TRACKS];
+      renderList();
     }
 
     function getFilteredTracks() {
@@ -547,7 +567,7 @@
       document.getElementById("trackCount").textContent = `${list.length} ပုဒ်`;
 
       if (!list.length) {
-        wrap.innerHTML = `<div class="empty-msg"><code>audio/</code> ဖိုဒါထဲ <code>.mp3</code> ဖိုင်တင်ပြီး <strong>↻ Sync</strong> နှိပ်ပါ။</div>`;
+        wrap.innerHTML = `<div class="empty-msg">ရှာဖွေထားသော အသံဖိုင် မရှိပါ။</div>`;
         return;
       }
 
@@ -652,9 +672,9 @@
       };
     });
 
-    document.getElementById("refreshBtn").onclick = loadFromGitHub;
+    document.getElementById("refreshBtn").onclick = loadAudioList;
 
-    loadFromGitHub();
+    loadAudioList();
   </script>
 </body>
 </html>
