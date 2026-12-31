@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADOW AUDIO • Background Listener</title>
+  <title>SHADOW AUDIO • GitHub Auto Loader</title>
   <style>
     :root {
       --bg: #070b0a;
@@ -29,7 +29,7 @@
       background: radial-gradient(circle at top, #10261d 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 16px 150px 16px;
+      padding: 16px 16px 155px 16px;
       display: flex;
       justify-content: center;
     }
@@ -61,7 +61,7 @@
       background: linear-gradient(135deg, var(--accent), #008a47);
       color: #041109;
       font-weight: 800;
-      font-size: 18px;
+      font-size: 20px;
       display: grid;
       place-items: center;
       box-shadow: 0 0 20px var(--accent-glow);
@@ -86,12 +86,62 @@
       font-weight: 600;
     }
 
+    .search-box {
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #041109;
+      border-color: var(--accent);
+    }
+
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 16px;
-      margin-bottom: 16px;
     }
 
     .card-title {
@@ -101,47 +151,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
-    .add-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .add-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    input, select {
-      width: 100%;
+    .refresh-btn {
       background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--accent);
-    }
-
-    .full-span {
-      grid-column: 1 / -1;
-    }
-
-    .btn-add {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, var(--accent), #009c51);
-      color: #041109;
-      border: none;
-      padding: 13px;
-      border-radius: 12px;
-      font-size: 14px;
+      color: var(--accent);
+      border: 1px solid rgba(0, 210, 106, 0.35);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -162,7 +181,7 @@
       gap: 12px;
       cursor: pointer;
       transition: 0.18s ease;
-      min-height: 64px;
+      min-height: 66px;
     }
 
     .track-item:hover {
@@ -192,6 +211,16 @@
       margin-top: 3px;
     }
 
+    .cat-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+
     .play-chip {
       background: var(--accent);
       color: #041109;
@@ -202,7 +231,15 @@
       white-space: nowrap;
     }
 
-    /* Sticky Bottom Player for Mobile Ergonomics */
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* Sticky Bottom Player */
     .mini-player {
       position: fixed;
       left: 0;
@@ -263,7 +300,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 10px 13px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -284,10 +321,14 @@
     }
 
     .extra-row select {
-      width: auto;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       padding: 8px 10px;
       font-size: 12px;
       min-height: 38px;
+      outline: none;
     }
   </style>
 </head>
@@ -298,32 +339,32 @@
         <div class="brand-icon">🎧</div>
         <div>
           <h1>SHADOW AUDIO</h1>
-          <p>Audiobook • ဇာတ်လမ်း • သီချင်း (Background Ready)</p>
+          <p>GitHub Auto Folder Sync • Background Ready</p>
         </div>
       </div>
-      <div class="pill-info" id="timerBadge">Sleep Timer: Off</div>
+      <div class="pill-info" id="timerBadge">Sleep: Off</div>
     </div>
 
-    <!-- Playlist -->
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="ခေါင်းစဉ် / ဖိုင်နာမည် ရှာဖွေရန်..." />
+    </div>
+
+    <div class="filter-tabs" id="filterTabs">
+      <button class="tab-btn active" data-cat="all">အားလုံး</button>
+      <button class="tab-btn" data-cat="horror">သရဲဇာတ်လမ်း</button>
+      <button class="tab-btn" data-cat="music">သီချင်း</button>
+      <button class="tab-btn" data-cat="audiobook">Audiobook</button>
+    </div>
+
     <div class="card">
       <div class="card-title">
-        <span>နားထောင်ရန် စာရင်း</span>
-        <span style="font-size:12px;color:var(--muted);" id="trackCount">0 ပုဒ်</span>
+        <span>GitHub Audio စာရင်း</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12px;color:var(--muted);" id="trackCount">Loading...</span>
+          <button class="refresh-btn" id="refreshBtn">↻ Sync</button>
+        </div>
       </div>
       <div class="track-list" id="trackList"></div>
-    </div>
-
-    <!-- Add Custom Audio Link -->
-    <div class="card">
-      <div class="card-title">
-        <span>ကိုယ်ပိုင် Audio Link / MP3 ထည့်ရန်</span>
-      </div>
-      <div class="add-grid">
-        <input type="text" id="newTitle" placeholder="ခေါင်းစဉ် (ဥပမာ - သရဲဇာတ်လမ်း အပိုင်း ၁)" />
-        <input type="text" id="newArtist" placeholder="Narrator / Artist (ဥပမာ - Kyawzin Audio)" />
-        <input type="url" id="newUrl" class="full-span" placeholder="Direct Audio URL (.mp3 / .m4a / .ogg)" />
-        <button class="btn-add" id="addTrackBtn">+ စာရင်းထဲ ထည့်မည်</button>
-      </div>
     </div>
   </div>
 
@@ -362,24 +403,46 @@
   <audio id="audioEl" preload="metadata"></audio>
 
   <script>
-    const defaultTracks = [
+    // =========================================================================
+    // ⚙️ ကိုယ့် GitHub Repository အချက်အလက် ထည့်ရန် နေရာ
+    // Repo ထဲမှာ `audio/` ဖိုဒါဆောက်ပြီး .mp3 / .m4a / .ogg ဖိုင်တွေ တင်ထားပါ
+    // =========================================================================
+    const GITHUB_CONFIG = {
+      owner: "YOUR_GITHUB_USERNAME",   // ဥပမာ: "kyawzinsoe537uuu-ux"
+      repo: "YOUR_REPO_NAME",          // ဥပမာ: "shadow-audio-player"
+      folder: "audio",                 // GitHub repo ထဲက audio folder
+      branch: "main"                   // "main" သို့မဟုတ် "master"
+    };
+
+    // GitHub API fail ဖြစ်ရင်/မထည့်ရသေးရင် စမ်းကြည့်နိုင်မယ့် fallback tracks
+    const FALLBACK_TRACKS = [
       {
-        id: "sample-1",
-        title: "Midnight Horror Story — Sample 01",
-        artist: "Kyawzin Audio Collection",
+        id: "sample-horror",
+        title: "Sample Horror Audio (GitHub မချိတ်ရသေးမီ စမ်းရန်)",
+        artist: "SHADOW AUDIO",
+        category: "horror",
         url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
       },
       {
-        id: "sample-2",
-        title: "Chill Night Lo-Fi & Audio — Sample 02",
-        artist: "SHADOW X Studio",
+        id: "sample-music",
+        title: "Sample Music Track (GitHub မချိတ်ရသေးမီ စမ်းရန်)",
+        artist: "SHADOW AUDIO",
+        category: "music",
         url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
       }
     ];
 
-    let tracks = JSON.parse(localStorage.getItem("shadow_audio_tracks") || "null") || defaultTracks;
+    const CAT_LABELS = {
+      horror: "သရဲဇာတ်လမ်း",
+      music: "သီချင်း",
+      audiobook: "Audiobook"
+    };
+
+    let tracks = [];
+    let activeCategory = "all";
+    let searchQuery = "";
+    let currentTrackId = null;
     let progressMap = JSON.parse(localStorage.getItem("shadow_audio_progress") || "{}");
-    let currentIndex = -1;
     let sleepTimeout = null;
 
     const audio = document.getElementById("audioEl");
@@ -395,9 +458,74 @@
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     };
 
-    function saveTracks() {
-      localStorage.setItem("shadow_audio_tracks", JSON.stringify(tracks));
-      renderList();
+    function detectCategory(filename) {
+      const lower = filename.toLowerCase();
+      if (lower.startsWith("horror-") || lower.includes("horror")) return "horror";
+      if (lower.startsWith("music-") || lower.includes("song") || lower.includes("music")) return "music";
+      if (lower.startsWith("book-") || lower.includes("book") || lower.includes("audio")) return "audiobook";
+      return "audiobook";
+    }
+
+    function cleanTitle(filename) {
+      return filename
+        .replace(/\.(mp3|m4a|ogg|wav)$/i, "")
+        .replace(/^(horror-|music-|book-)/i, "")
+        .replace(/[-_]+/g, " ")
+        .trim();
+    }
+
+    async function loadFromGitHub() {
+      const wrap = document.getElementById("trackList");
+      document.getElementById("trackCount").textContent = "Syncing...";
+
+      if (
+        GITHUB_CONFIG.owner === "YOUR_GITHUB_USERNAME" ||
+        GITHUB_CONFIG.repo === "YOUR_REPO_NAME"
+      ) {
+        tracks = FALLBACK_TRACKS;
+        renderList();
+        return;
+      }
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.folder}?ref=${GITHUB_CONFIG.branch}`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("GitHub fetch failed");
+
+        const items = await res.json();
+        const audioFiles = items.filter(
+          (f) => f.type === "file" && /\.(mp3|m4a|ogg|wav)$/i.test(f.name)
+        );
+
+        tracks = audioFiles.map((file) => ({
+          id: file.sha || file.name,
+          title: cleanTitle(file.name),
+          artist: `${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}`,
+          category: detectCategory(file.name),
+          url: file.download_url
+        }));
+
+        renderList();
+      } catch (err) {
+        tracks = FALLBACK_TRACKS;
+        renderList();
+        wrap.insertAdjacentHTML(
+          "afterbegin",
+          `<div class="empty-msg" style="padding:10px 0;">GitHub folder (${GITHUB_CONFIG.folder}/) ကို ဖတ်မရသေးပါ။ Repo Public ဖြစ်မဖြစ် နဲ့ Config မှန်မမှန် စစ်ဆေးပါ။</div>`
+        );
+      }
+    }
+
+    function getFilteredTracks() {
+      return tracks.filter((t) => {
+        const matchCat = activeCategory === "all" || t.category === activeCategory;
+        const q = searchQuery.toLowerCase();
+        const matchSearch =
+          !q ||
+          t.title.toLowerCase().includes(q) ||
+          (t.artist && t.artist.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
     }
 
     function updateMediaSession(track) {
@@ -405,7 +533,7 @@
         navigator.mediaSession.metadata = new MediaMetadata({
           title: track.title,
           artist: track.artist || "SHADOW AUDIO",
-          album: "Background Audio Player"
+          album: CAT_LABELS[track.category] || "Audio Player"
         });
 
         navigator.mediaSession.setActionHandler("play", () => audio.play());
@@ -416,19 +544,16 @@
         navigator.mediaSession.setActionHandler("seekforward", () => {
           audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
         });
-        navigator.mediaSession.setActionHandler("previoustrack", () => {
-          if (currentIndex > 0) loadTrack(currentIndex - 1, true);
-        });
-        navigator.mediaSession.setActionHandler("nexttrack", () => {
-          if (currentIndex < tracks.length - 1) loadTrack(currentIndex + 1, true);
-        });
+        navigator.mediaSession.setActionHandler("previoustrack", () => playRelative(-1));
+        navigator.mediaSession.setActionHandler("nexttrack", () => playRelative(1));
       }
     }
 
-    function loadTrack(index, autoPlay = true) {
-      if (index < 0 || index >= tracks.length) return;
-      currentIndex = index;
-      const track = tracks[index];
+    function playTrackById(id, autoPlay = true) {
+      const track = tracks.find((t) => t.id === id);
+      if (!track) return;
+
+      currentTrackId = track.id;
       audio.src = track.url;
       nowTitle.textContent = `${track.title} • ${track.artist}`;
       renderList();
@@ -439,24 +564,41 @@
         if (savedPos && savedPos < audio.duration - 5) {
           audio.currentTime = savedPos;
         }
-        if (autoPlay) {
-          audio.play().catch(() => {});
-        }
+        if (autoPlay) audio.play().catch(() => {});
       };
     }
 
+    function playRelative(step) {
+      const idx = tracks.findIndex((t) => t.id === currentTrackId);
+      if (idx === -1) return;
+      const nextIdx = idx + step;
+      if (nextIdx >= 0 && nextIdx < tracks.length) {
+        playTrackById(tracks[nextIdx].id, true);
+      }
+    }
+
     function renderList() {
+      const list = getFilteredTracks();
       const wrap = document.getElementById("trackList");
-      document.getElementById("trackCount").textContent = `${tracks.length} ပုဒ်`;
-      wrap.innerHTML = tracks
-        .map((t, idx) => {
-          const active = idx === currentIndex;
+      document.getElementById("trackCount").textContent = `${list.length} ပုဒ်`;
+
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-msg">အသံဖိုင် မရှိသေးပါ။ GitHub Repo ထဲက <code>audio/</code> ဖိုဒါထဲ .mp3 ဖိုင်တင်ပြီး Sync နှိပ်ပါ။</div>`;
+        return;
+      }
+
+      wrap.innerHTML = list
+        .map((t) => {
+          const active = t.id === currentTrackId;
           const saved = progressMap[t.id] ? ` • ဆက်ရန် ${fmtTime(progressMap[t.id])}` : "";
+          const catLabel = CAT_LABELS[t.category] || t.category;
           return `
-            <div class="track-item ${active ? "active" : ""}" onclick="loadTrack(${idx}, true)">
+            <div class="track-item ${active ? "active" : ""}" onclick="playTrackById('${t.id}', true)">
               <div class="track-meta">
                 <div class="track-name">${t.title}</div>
-                <div class="track-sub">${t.artist}${saved}</div>
+                <div class="track-sub">
+                  <span class="cat-tag">${catLabel}</span>${t.artist}${saved}
+                </div>
               </div>
               <div class="play-chip">${active && !audio.paused ? "Playing" : "▶ Listen"}</div>
             </div>
@@ -465,9 +607,10 @@
         .join("");
     }
 
+    // Controls
     playPauseBtn.onclick = () => {
-      if (currentIndex === -1 && tracks.length) {
-        loadTrack(0, true);
+      if (!currentTrackId && tracks.length) {
+        playTrackById(tracks[0].id, true);
         return;
       }
       if (audio.paused) audio.play().catch(() => {});
@@ -490,17 +633,13 @@
       if (!audio.duration) return;
       seekBar.value = (audio.currentTime / audio.duration) * 100;
       nowTime.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(audio.duration)}`;
-      if (currentIndex !== -1) {
-        progressMap[tracks[currentIndex].id] = Math.floor(audio.currentTime);
+      if (currentTrackId) {
+        progressMap[currentTrackId] = Math.floor(audio.currentTime);
         localStorage.setItem("shadow_audio_progress", JSON.stringify(progressMap));
       }
     };
 
-    audio.onended = () => {
-      if (currentIndex < tracks.length - 1) {
-        loadTrack(currentIndex + 1, true);
-      }
-    };
+    audio.onended = () => playRelative(1);
 
     seekBar.oninput = () => {
       if (!audio.duration) return;
@@ -525,33 +664,34 @@
       if (sleepTimeout) clearTimeout(sleepTimeout);
 
       if (!mins) {
-        badge.textContent = "Sleep Timer: Off";
+        badge.textContent = "Sleep: Off";
         return;
       }
-      badge.textContent = `Sleep Timer: ${mins}m`;
+      badge.textContent = `Sleep: ${mins}m`;
       sleepTimeout = setTimeout(() => {
         audio.pause();
-        badge.textContent = "Sleep Timer: Paused";
+        badge.textContent = "Sleep: Paused";
         document.getElementById("sleepSelect").value = "0";
       }, mins * 60 * 1000);
     };
 
-    document.getElementById("addTrackBtn").onclick = () => {
-      const title = document.getElementById("newTitle").value.trim();
-      const artist = document.getElementById("newArtist").value.trim() || "Custom Audio";
-      const url = document.getElementById("newUrl").value.trim();
-      if (!title || !url) {
-        alert("ခေါင်းစဉ် နဲ့ Audio URL ထည့်ပေးပါ။");
-        return;
-      }
-      tracks.unshift({ id: "trk-" + Date.now(), title, artist, url });
-      document.getElementById("newTitle").value = "";
-      document.getElementById("newUrl").value = "";
-      saveTracks();
-      loadTrack(0, true);
+    document.getElementById("searchInput").oninput = (e) => {
+      searchQuery = e.target.value.trim();
+      renderList();
     };
 
-    renderList();
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderList();
+      };
+    });
+
+    document.getElementById("refreshBtn").onclick = loadFromGitHub;
+
+    loadFromGitHub();
   </script>
 </body>
 </html>
